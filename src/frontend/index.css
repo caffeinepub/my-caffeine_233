@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ─────────────────────────────────────────────── */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Design Tokens ─────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Neutral base — very light grey-white */
+    --background: 0.975 0.004 250;
+    --foreground: 0.18 0.015 255;
+
+    /* Cards slightly elevated */
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.015 255;
+
+    /* Popovers */
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.015 255;
+
+    /* Primary — deep teal */
+    --primary: 0.38 0.1 195;
+    --primary-foreground: 0.98 0.005 195;
+
+    /* Secondary — muted slate */
+    --secondary: 0.92 0.012 240;
+    --secondary-foreground: 0.25 0.02 240;
+
+    /* Muted */
+    --muted: 0.94 0.008 240;
+    --muted-foreground: 0.52 0.02 240;
+
+    /* Accent — warm amber  */
+    --accent: 0.94 0.008 240;
+    --accent-foreground: 0.25 0.02 240;
+
+    /* Semantic */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --success: 0.52 0.14 160;
+    --success-foreground: 0.98 0.005 160;
+
+    --warning: 0.72 0.17 55;
+    --warning-foreground: 0.15 0.04 55;
+
+    --border: 0.88 0.012 240;
+    --input: 0.88 0.012 240;
+    --ring: 0.38 0.1 195;
+
+    /* Charts */
+    --chart-1: 0.52 0.14 160;
+    --chart-2: 0.38 0.1 195;
+    --chart-3: 0.72 0.17 55;
+    --chart-4: 0.577 0.245 27.325;
+    --chart-5: 0.55 0.12 280;
+
+    /* Sidebar — deep slate */
+    --sidebar: 0.17 0.025 255;
+    --sidebar-foreground: 0.88 0.015 240;
+    --sidebar-primary: 0.62 0.13 185;
+    --sidebar-primary-foreground: 0.98 0.005 185;
+    --sidebar-accent: 0.25 0.03 255;
+    --sidebar-accent-foreground: 0.88 0.015 240;
+    --sidebar-border: 0.28 0.025 255;
+    --sidebar-ring: 0.62 0.13 185;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(var(--muted));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(var(--border));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(var(--muted-foreground));
+  }
+}
+
+/* ─── Layout ─────────────────────────────────────────────── */
+.sidebar-nav-item {
+  @apply flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium
+         text-sidebar-foreground/75 transition-all duration-150
+         hover:bg-sidebar-accent hover:text-sidebar-foreground cursor-pointer;
+}
+
+.sidebar-nav-item.active {
+  @apply bg-sidebar-primary/20 text-sidebar-primary;
+}
+
+/* ─── Utility classes ────────────────────────────────────── */
+.stat-card {
+  @apply bg-card rounded-lg border border-border p-5 flex flex-col gap-2;
+}
+
+.badge-success {
+  @apply bg-success/10 text-success border border-success/20 text-xs font-medium px-2 py-0.5 rounded-full;
+}
+
+.badge-warning {
+  @apply bg-warning/15 text-warning border border-warning/25 text-xs font-medium px-2 py-0.5 rounded-full;
+}
+
+.badge-danger {
+  @apply bg-destructive/10 text-destructive border border-destructive/20 text-xs font-medium px-2 py-0.5 rounded-full;
+}
+
+.badge-muted {
+  @apply bg-muted text-muted-foreground border border-border text-xs font-medium px-2 py-0.5 rounded-full;
+}
+
+/* ─── Table improvements ─────────────────────────────────── */
+.data-table th {
+  @apply text-xs font-semibold uppercase tracking-wide text-muted-foreground;
+}
+
+.data-table tr:hover td {
+  @apply bg-muted/50;
+}
